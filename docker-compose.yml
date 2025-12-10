@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # 1. Serviço de Banco de Dados SQL Server
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: sqlserver_db
+    environment:
+      SA_PASSWORD: "123456" 
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+  
+  # 2. Serviço de Backend .NET API
+  backend:
+    build:
+      context: .
+      dockerfile: TesteTecnico.API/Dockerfile 
+    container_name: testetecnico_backend
+    # Mapeia 5000 (host) para 8080 (container) - Acessível via http://localhost:5000
+    ports:
+      - "5000:8080" 
+    depends_on:
+      - sqlserver 
+    environment:
+      # A string de conexão usa o nome do serviço 'sqlserver'
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=LeadsDb;User Id=SA;Password=123456;Encrypt=False;TrustServerCertificate=True"
+      ASPNETCORE_ENVIRONMENT: Development
+    
+  # 3. Serviço de Frontend React (Rodando o Servidor de Desenvolvimento)
+  frontend:
+    build:
+      context: ./leads-frontend # A pasta onde o código React está
+      dockerfile: Dockerfile
+    container_name: testetecnico_frontend
+    # Mapeia 3000 (host) para 3000 (container), porta padrão do React Dev Server
+    ports:
+      - "3000:3000" 
+    depends_on:
+      - backend
+    # Se você precisar de hot-reloading (opcional, mas recomendado)
+    volumes:
+      - ./leads-frontend:/usr/src/app
+      - /usr/src/app/node_modules # Evita mapear a pasta node_modules

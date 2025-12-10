@@ -1,0 +1,82 @@
+#################################
+# .NET / C# / Visual Studio (.NET Core)
+#################################
+*.user
+*.suo
+*.sln.docstates
+*.bak
+*.orig
+*.obj
+*.pdb
+*.optr
+*.log
+
+# Build/Compilação
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# Packages e Nuget
+packages/
+*.nupkg
+*.cache
+.nuget/
+.vs/
+.vspscc
+.vssscc
+
+# Test Results
+TestResults/
+.trx
+
+# Entity Framework Migrations (Se usar EF Code First)
+# Mantenha os arquivos .cs de migração, mas ignore os arquivos temporários do EF
+ef.sql
+*.dbmdl # Arquivo de modelo do EF Core para alguns projetos
+
+#################################
+# NODE / REACT.JS (Frontend)
+#################################
+# Node modules
+node_modules/
+/Frontend/node_modules/
+/Backend/node_modules/ 
+
+# Build Production (Arquivos gerados pelo 'npm run build')
+build/
+dist/
+out/
+/Frontend/build/
+/Frontend/dist/
+
+# Logs e arquivos de cache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+#################################
+# DOCKER / ORQUESTRAÇÃO
+#################################
+# Ignorar arquivos temporários e logs do Docker
+*.dockerignore
+*.container.log
+
+# Volumes (O SQL Server persistence localmente)
+sqlserver_data/
+# Se você tiver pastas criadas pelo Docker, ignore-as aqui
+
+#################################
+# AMBIENTE / ARQUIVOS DE CONFIGURAÇÃO SENSÍVEL & FERRAMENTAS
+#################################
+# Configurações do Visual Studio Code
+.vscode/
+
+# Arquivos de configurações locais e variáveis de ambiente (Credenciais de banco de dados, chaves, etc.)
+*.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+appsettings.Development.json
