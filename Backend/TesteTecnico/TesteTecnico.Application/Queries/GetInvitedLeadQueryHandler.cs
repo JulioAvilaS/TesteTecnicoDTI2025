@@ -10,13 +10,17 @@ namespace TesteTecnico.Application.Queries
     {
         private readonly LeadDbContext _dbContext;
 
+        public GetInvitedLeadQueryHandler(LeadDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
         public async Task<IEnumerable<LeadInvitedDTO>> Handle(GetInvitedLeadQuery request, CancellationToken cancellationToken)
         {
-            IEnumerable<LeadInvitedDTO> _pendingLeads = await _dbContext.Leads
+            var _pendingLeads = await _dbContext.Leads
                 .Where(l => l.Status == LeadStatus.Pending)
                 .Select(l => new LeadInvitedDTO{
                     Id = l.Id,
-                    ContactFirstName = l.ContactFirstName,
+                    ContactFirstName = l.ContactFullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault(),
                     DateCreated = l.DateCreated,
                     Suburb = l.Suburb,
                     Category = l.Category,

@@ -16,7 +16,7 @@ namespace TesteTecnico.Application.DTOs
         public string Category { get; init; }
         public string Description { get; init; }
         public string? ContactFullName { get; init; }
-        public long? ContactPhoneNumber { get; init; }
+        public string? ContactPhoneNumber { get; init; }
         public string? ContactEmail { get; init; }
         public decimal? FinalPrice { get; init; }
     }

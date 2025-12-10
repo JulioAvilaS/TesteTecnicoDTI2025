@@ -10,38 +10,41 @@ namespace TesteTecnico.Domain.Aggregates
     public class Lead
     {
         public LeadStatus Status { get; private set; }
-        public string ContactFirstName { get; private set; }
         public DateTime DateCreated { get; private set; }
         public string Suburb { get; private set; }
         public string Category { get; private set; }
         public long Id { get; private set; }
         public string Description { get; private set; }
         public decimal Price { get; private set; }
-        public string? ContactFulllName { get; private set; }
-        public long? PhoneNumber { get; private set; }
-        public string? Email { get; private set; }
+        public string ContactFullName { get; private set; }
+        public string ContactPhoneNumber { get; private set; }
+        public string ContactEmail { get; private set; }
         public decimal? FinalPrice { get; private set; }
 
         protected Lead(){}
-        public Lead(string contactName, string suburb, string category, string description, decimal price) 
+        public Lead(string contactName, string suburb, string category, string description, decimal price, string contactFullName, string contactPhoneNumber, string contactEmail) 
         {
-            Status = LeadStatus.Pending;
-            DateCreated = DateTime.Now;
-            ContactFirstName = contactName;
+
+            if (string.IsNullOrWhiteSpace(contactFullName)) throw new ArgumentException("Nome completo não pode ser vazio.", nameof(contactFullName));
+
+            ContactFullName = contactFullName;
+            ContactPhoneNumber = contactPhoneNumber;
+            ContactEmail = contactEmail;
+
             Suburb = suburb;
             Category = category;
             Description = description;
             Price = price;
+
+            Status = LeadStatus.Pending;
+            DateCreated = DateTime.UtcNow; 
         }
-        public void Accept(string contactFullName, long phoneNumber, string email)
+        public void Accept()
         {
             if (!(Status == LeadStatus.Pending))
             {
                 throw new InvalidOperationException();
             }
-            PhoneNumber = phoneNumber;
-            Email = email;
-            ContactFulllName = contactFullName;
             Status = LeadStatus.Accepted;
 
             FinalPrice = Price;

@@ -10,21 +10,25 @@ namespace TesteTecnico.Application.Queries
     {
         private readonly LeadDbContext _dbContext;
 
+        public GetAcceptedLeadQueryHandler(LeadDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
+
         public async Task<IEnumerable<LeadAcceptedDTO>> Handle(GetAcceptedLeadQuery request, CancellationToken cancellationToken)
         {
-            IEnumerable<LeadAcceptedDTO> _acceptedLeads = await _dbContext.Leads
+            var _acceptedLeads = await _dbContext.Leads
                 .Where(l => l.Status == LeadStatus.Accepted)
                 .Select(l => new LeadAcceptedDTO
                 {
                     Id = l.Id,
-                    ContactFirstName = l.ContactFirstName,
                     DateCreated = l.DateCreated,
                     Suburb = l.Suburb,
                     Category = l.Category,
                     Description = l.Description,
-                    ContactFullName = l.ContactFulllName,
-                    ContactPhoneNumber = l.PhoneNumber,
-                    ContactEmail = l.Email,
+                    ContactFullName = l.ContactFullName,
+                    ContactPhoneNumber = l.ContactPhoneNumber,
+                    ContactEmail = l.ContactEmail,
                     FinalPrice = l.FinalPrice,
                 })
                 .ToListAsync(cancellationToken);
