@@ -18,9 +18,9 @@ namespace TesteTecnico.Application.Commands
         {
             Lead lead = await _leadRepository.GetByIdAsync(request.LeadId);
 
-            if (lead == null) 
+            if (lead == null)
             {
-                throw new InvalidOperationException();
+                throw new InvalidOperationException($"Lead ID {request.LeadId} not found");
             }
 
             lead.Decline();

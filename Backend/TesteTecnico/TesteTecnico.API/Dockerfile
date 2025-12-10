@@ -8,6 +8,7 @@ COPY TesteTecnico.API/*.csproj TesteTecnico.API/
 COPY TesteTecnico.Application/*.csproj TesteTecnico.Application/
 COPY TesteTecnico.Domain/*.csproj TesteTecnico.Domain/
 COPY TesteTecnico.Infrastructure/*.csproj TesteTecnico.Infrastructure/
+COPY TesteTecnico.Tests/*.csproj TesteTecnico.Tests/
 RUN dotnet restore
 
 # Copia todo o código-fonte

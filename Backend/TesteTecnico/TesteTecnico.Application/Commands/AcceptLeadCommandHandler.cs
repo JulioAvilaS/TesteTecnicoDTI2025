@@ -18,10 +18,10 @@ namespace TesteTecnico.Application.Commands
 
             if (lead == null) 
             {
-                throw new InvalidOperationException();
+                throw new InvalidOperationException($"Lead ID {request.LeadId} not found");
             }
 
-            lead.Accept(request.ContactFullName, request.ContactPhoneNumber, request.ContactEmail);
+            lead.Accept();
 
             await _leadRepository.Update(lead);
             await _leadRepository.SaveChangesAsync();
