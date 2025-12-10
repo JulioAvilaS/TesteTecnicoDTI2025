@@ -12,13 +12,13 @@
 *.optr
 *.log
 
-# Build/Compilação (Caminhos padrões do .NET)
+# Build/Compilação 
 [Bb]in/
 [Oo]bj/
 [Dd]ebug/
 [Rr]elease/
 
-# Packages e Nuget (Geralmente coberto pelo "bin/obj", mas bom reforçar)
+# Packages e Nuget 
 packages/
 *.nupkg
 *.cache
@@ -38,14 +38,14 @@ ef.sql
 #################################
 # NODE / REACT.JS (Frontend)
 #################################
-# Node modules (Usando o caminho específico do seu frontend)
+# Node modules 
 /Frontend/frontend/node_modules/
 /Backend/node_modules/ 
 
 # Arquivos de Lock
 /Frontend/frontend/package-lock.json
 
-# Build Production (Usando o caminho específico e nomes comuns)
+# Build Production 
 build/
 dist/
 out/
@@ -59,7 +59,7 @@ yarn-error.log*
 .eslintcache
 
 #################################
-# DOCKER / ORQUESTRAÇÃO
+# DOCKER 
 #################################
 # Ignorar arquivos temporários e logs do Docker
 *.dockerignore
@@ -73,10 +73,10 @@ sqlserver_data/
 #################################
 # AMBIENTE / ARQUIVOS DE CONFIGURAÇÃO SENSÍVEL & FERRAMENTAS
 #################################
-# Configurações do Visual Studio Code (Manter .vscode/ em projetos open source é comum, mas ignorar é mais seguro)
+# Configurações do Visual Studio Code 
 .vscode/
 
-# Arquivos de configurações locais e variáveis de ambiente (Credenciais de banco de dados, chaves, etc.)
+# Arquivos de configurações locais e variáveis de ambiente 
 *.env
 .env.local
 .env.development.local
@@ -85,5 +85,5 @@ sqlserver_data/
 appsettings.Development.json
 appsettings.Local.json # Se você usar um arquivo local
 
-# Certificados de desenvolvimento do .NET (Se estiver no mesmo diretório)
+# Certificados de desenvolvimento do .NET 
 *.pfx
