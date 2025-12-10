@@ -1,6 +1,7 @@
 #################################
 # .NET / C# / Visual Studio (.NET Core)
 #################################
+# Arquivos de usuário, projeto e temporários
 *.user
 *.suo
 *.sln.docstates
@@ -11,13 +12,13 @@
 *.optr
 *.log
 
-# Build/Compilação
+# Build/Compilação (Caminhos padrões do .NET)
 [Bb]in/
 [Oo]bj/
 [Dd]ebug/
 [Rr]elease/
 
-# Packages e Nuget
+# Packages e Nuget (Geralmente coberto pelo "bin/obj", mas bom reforçar)
 packages/
 *.nupkg
 *.cache
@@ -30,25 +31,26 @@ packages/
 TestResults/
 .trx
 
-# Entity Framework Migrations (Se usar EF Code First)
-# Mantenha os arquivos .cs de migração, mas ignore os arquivos temporários do EF
+# Entity Framework Migrations
 ef.sql
-*.dbmdl # Arquivo de modelo do EF Core para alguns projetos
+*.dbmdl 
 
 #################################
 # NODE / REACT.JS (Frontend)
 #################################
-# Node modules
-node_modules/
-/Frontend/node_modules/
+# Node modules (Usando o caminho específico do seu frontend)
+/Frontend/frontend/node_modules/
 /Backend/node_modules/ 
 
-# Build Production (Arquivos gerados pelo 'npm run build')
+# Arquivos de Lock
+/Frontend/frontend/package-lock.json
+
+# Build Production (Usando o caminho específico e nomes comuns)
 build/
 dist/
 out/
-/Frontend/build/
-/Frontend/dist/
+/Frontend/frontend/build/
+/Frontend/frontend/dist/
 
 # Logs e arquivos de cache
 npm-debug.log*
@@ -62,15 +64,16 @@ yarn-error.log*
 # Ignorar arquivos temporários e logs do Docker
 *.dockerignore
 *.container.log
+*.log.json
+*.tar
 
-# Volumes (O SQL Server persistence localmente)
+# Volumes
 sqlserver_data/
-# Se você tiver pastas criadas pelo Docker, ignore-as aqui
 
 #################################
 # AMBIENTE / ARQUIVOS DE CONFIGURAÇÃO SENSÍVEL & FERRAMENTAS
 #################################
-# Configurações do Visual Studio Code
+# Configurações do Visual Studio Code (Manter .vscode/ em projetos open source é comum, mas ignorar é mais seguro)
 .vscode/
 
 # Arquivos de configurações locais e variáveis de ambiente (Credenciais de banco de dados, chaves, etc.)
@@ -80,3 +83,7 @@ sqlserver_data/
 .env.test.local
 .env.production.local
 appsettings.Development.json
+appsettings.Local.json # Se você usar um arquivo local
+
+# Certificados de desenvolvimento do .NET (Se estiver no mesmo diretório)
+*.pfx
