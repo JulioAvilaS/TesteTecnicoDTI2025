@@ -1,49 +1,45 @@
-:root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(73, 73, 73, 0.87);
-  background-color: #e6e6e6;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.dashboard-container {
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    width: 900px;
 }
 
-/* Estilos de Link Padrão */
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+.tab-buttons {
+    display: flex;
+    justify-content: center; 
+    margin-bottom: 20px;
+    padding-bottom: 5px;
 }
 
-/* Estilos Padrão do Corpo */
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+.tab-buttons button {
+    background: none;
+    border: none;
+    width: 450px;
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    font-size: 1.1em;
+    color: #888;
+    transition: color 0.3s, border-bottom 0.3s;
+    outline: none;
 }
 
-/* Título Padrão */
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.tab-buttons button:hover {
+    color: #555;
 }
 
-/* Reset de Box Model para todos os elementos */
-* {
-    box-sizing: border-box;
+.tab-buttons button.active {
+    border-bottom: 3px solid #ff6000;
+    font-weight: bold;
 }
 
-/* Reset de margens e padding para elementos básicos */
-body, h1, h2, h3, h4, p, figure, blockquote, dl, dd {
-  margin: 0;
+.lead-content {
+    display: flex;
+    justify-content: center; 
+    
+    flex-wrap: wrap; 
+    
+    padding-top: 10px;
 }

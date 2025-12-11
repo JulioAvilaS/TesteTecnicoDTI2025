@@ -1,11 +1,84 @@
-orange {
-    color: orange;
+.lead-card {
+    background: #fff;
+    padding: 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 16px;
+    font-family: sans-serif;
+    width: 850px;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: left;
-  min-width: 320px;
-  min-height: 100vh;
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-circle {
+    width: 44px;
+    height: 44px;
+    background: #fd8d32;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #fff;
+}
+
+.date {
+    color: #777;
+    font-size: 14px;
+}
+
+.info-row {
+    margin-top: 12px;
+    color: #444;
+    font-size: 15px;
+}
+
+.icon {
+    margin-right: 4px;
+    width: 16px;
+}
+
+.divider {
+    margin: 0 8px;
+    color: #aaa;
+}
+
+.orange {
+    color: #fd8d32;
+    font-weight: bold;
+}
+
+.contact-row {
+    margin: 12px 0;
+}
+
+.description {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #333;
+}
+
+.card-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-accept {
+    background: #fd8d32;
+    padding: 8px 14px;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-decline {
+    background: #1f1f1f;
+    padding: 8px 14px;
+    color: #fff;
+    border: none;
+    cursor: pointer;
 }
