@@ -24,11 +24,9 @@ namespace TesteTecnico.Domain.Aggregates
         protected Lead(){}
 
         private Lead(
-            long id,DateTime dateCreated,string suburb,string category,string description,decimal price, string contactFullName,
-            string contactPhoneNumber,string contactEmail, LeadStatus status, decimal? finalPrice)
+            long id, LeadStatus status, string suburb, string category, string description, decimal price, string contactFullName, string contactPhoneNumber, string contactEmail)
         {
             Id = id;
-            DateCreated = dateCreated;
             Suburb = suburb;
             Category = category;
             Description = description;
@@ -37,7 +35,6 @@ namespace TesteTecnico.Domain.Aggregates
             ContactPhoneNumber = contactPhoneNumber;
             ContactEmail = contactEmail;
             Status = status;
-            FinalPrice = finalPrice;
         }
         public Lead(string suburb, string category, string description, decimal price, string contactFullName, string contactPhoneNumber, string contactEmail) 
         {

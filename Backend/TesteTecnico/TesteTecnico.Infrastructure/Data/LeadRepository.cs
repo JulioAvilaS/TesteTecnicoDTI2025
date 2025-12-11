@@ -1,9 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using TesteTecnico.Domain.Aggregates;
 using TesteTecnico.Domain.Interfaces;
 
@@ -18,10 +13,26 @@ namespace TesteTecnico.Infrastructure.Data
             _dbContext = dbContext;
         }
 
+        public IUnitOfWork UnitOfWork => _dbContext;
         public async Task<Lead> GetByIdAsync(long leadId)
         {
             return await _dbContext.Leads
                 .FirstOrDefaultAsync(l => l.Id == leadId);
+        }
+
+        public async Task<IEnumerable<Lead>> GetByStatusAsync(LeadStatus status)
+        {
+            return await _dbContext.Leads
+                .Where(l => l.Status == status)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Lead>> GetInvitedLeadsOrderedAsync()
+        {
+            return await _dbContext.Leads
+                .Where(l => l.Status == LeadStatus.Pending)
+                .OrderByDescending(l => l.DateCreated)
+                .ToListAsync();
         }
 
         public async Task SaveChangesAsync()
@@ -31,6 +42,7 @@ namespace TesteTecnico.Infrastructure.Data
 
         public Task Update(Lead lead)
         {
+            _dbContext.Entry(lead).State = EntityState.Modified;
             return Task.CompletedTask;
         }
     }

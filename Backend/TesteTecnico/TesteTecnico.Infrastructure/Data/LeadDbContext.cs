@@ -1,13 +1,20 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TesteTecnico.Domain.Aggregates;
+using TesteTecnico.Domain.Interfaces;
 
 namespace TesteTecnico.Infrastructure.Data
 {
-    public class LeadDbContext : DbContext
+    public class LeadDbContext : DbContext, IUnitOfWork
     {
         public DbSet<Lead> Leads { get; set; }
 
         public LeadDbContext(DbContextOptions<LeadDbContext> options) : base(options) { }
+
+        public async Task<bool> CommitAsync(CancellationToken cancellationToken = default)
+        {
+        
+            return await base.SaveChangesAsync(cancellationToken) > 0;
+        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
