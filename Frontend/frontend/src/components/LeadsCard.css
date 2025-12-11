@@ -1,0 +1,11 @@
+orange {
+    color: orange;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: left;
+  min-width: 320px;
+  min-height: 100vh;
+}

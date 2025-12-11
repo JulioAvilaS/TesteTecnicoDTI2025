@@ -13,12 +13,9 @@ export default defineConfig({
     proxy: {
 
       '/leadApi': {
-
-
         target: 'http://backend:8080', 
         changeOrigin: true,
         secure: false,
-        
       },
     },
   },

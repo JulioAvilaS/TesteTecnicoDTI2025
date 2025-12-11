@@ -1,4 +1,3 @@
-// src/components/LeadList.tsx
 
 import React, { useEffect, useState } from 'react';
 import LeadCard from './LeadsCard'; 
@@ -6,7 +5,7 @@ import { getInvitedLeads, getAcceptedLeads } from '../api/leadService';
 import type { InvitedLeadDto, AcceptedLeadDto } from '../types/Lead';
 
 type LeadListProps = {
-    isInvitedList: boolean; // Se TRUE, busca leads convidados, senão busca aceitos
+    isInvitedList: boolean; 
 };
 
 const LeadList: React.FC<LeadListProps> = ({ isInvitedList }) => {

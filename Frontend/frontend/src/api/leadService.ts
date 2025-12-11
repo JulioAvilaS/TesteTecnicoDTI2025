@@ -7,7 +7,7 @@ import type {
     DeclineLeadCommand 
 } from '../types/Lead';
 
-const API_BASE_URL = '/api/Lead'; 
+const API_BASE_URL = '/leadApi/Lead'; 
 
 
 async function handleResponse<T>(response: Response): Promise<T> {
@@ -60,21 +60,16 @@ export const getAcceptedLeads = async (): Promise<AcceptedLeadDto[]> => {
     return data;
 };
 
-export const acceptLead = async (command: AcceptLeadCommand): Promise<void> => {
-    const response = await fetch(`${API_BASE_URL}/accept`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(command),
+export const acceptLead = async (leadId: number): Promise<void> => {
+    const response = await fetch(`${API_BASE_URL}/${leadId}/accept`, {
+        method: 'PUT',
     });
     await handleResponse(response); 
 };
 
-
-export const declineLead = async (command: DeclineLeadCommand): Promise<void> => {
-    const response = await fetch(`${API_BASE_URL}/decline`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(command),
+export const declineLead = async (leadId: number): Promise<void> => {
+    const response = await fetch(`${API_BASE_URL}/${leadId}/decline`, {
+        method: 'PUT',
     });
     await handleResponse(response);
 };

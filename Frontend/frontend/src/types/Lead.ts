@@ -6,16 +6,17 @@ export enum LeadStatus {
 
 export interface LeadDto {
     id: number;
+    contactFirstName: string;
+    dateCreated: string;
     suburb: string;
     category: string;
     description: string;
-    price: number;
-    dateCreated: string;
-
+    
     contactFullName: string;
     contactPhoneNumber: string;
     contactEmail: string;
-
+    
+    price: number;
     finalPrice?: number; 
 }
 
