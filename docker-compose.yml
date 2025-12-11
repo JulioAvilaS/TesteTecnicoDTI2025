@@ -40,5 +40,5 @@ services:
       - backend
     # Se você precisar de hot-reloading (opcional, mas recomendado)
     volumes:
-      - ./leads-frontend:/usr/src/app
+      - ./Frontend/frontend:/usr/src/app
       - /usr/src/app/node_modules # Evita mapear a pasta node_modules

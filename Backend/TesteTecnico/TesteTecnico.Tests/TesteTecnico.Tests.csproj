@@ -7,8 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Domain\" />
-    <Folder Include="Application\" />
+    <PackageReference Include="xunit.abstractions" Version="2.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TesteTecnico.Application\TesteTecnico.Application.csproj" />
+    <ProjectReference Include="..\TesteTecnico.Domain\TesteTecnico.Domain.csproj" />
   </ItemGroup>
 
 </Project>

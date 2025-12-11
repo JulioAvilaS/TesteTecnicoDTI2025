@@ -21,4 +21,4 @@ EXPOSE 3000
 
 # Comando para iniciar a aplicação (servidor de desenvolvimento)
 # O script 'start' no seu package.json deve ser algo como 'react-scripts start'
-CMD ["npm", "start"]
+CMD ["npm", "run", "dev"]

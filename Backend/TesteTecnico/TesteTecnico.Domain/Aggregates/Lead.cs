@@ -39,7 +39,7 @@ namespace TesteTecnico.Domain.Aggregates
             Status = status;
             FinalPrice = finalPrice;
         }
-        public Lead(string contactName, string suburb, string category, string description, decimal price, string contactFullName, string contactPhoneNumber, string contactEmail) 
+        public Lead(string suburb, string category, string description, decimal price, string contactFullName, string contactPhoneNumber, string contactEmail) 
         {
 
             if (string.IsNullOrWhiteSpace(contactFullName)) throw new ArgumentException("Nome completo não pode ser vazio.", nameof(contactFullName));
