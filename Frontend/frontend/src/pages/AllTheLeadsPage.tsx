@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import LeadsInfo from '../components/LeadsInfo'; 
-import './AllTheLeadsPage.css'; // Para os estilos da página e botões
+
 
 const TABS = {
     INVITED: 'invited',

@@ -7,8 +7,7 @@ import type {
     DeclineLeadCommand 
 } from '../types/Lead';
 
-// redirecionar http://backend:8080
-const API_BASE_URL = '/api/leads'; 
+const API_BASE_URL = '/api/Lead'; 
 
 
 async function handleResponse<T>(response: Response): Promise<T> {
@@ -27,16 +26,39 @@ async function handleResponse<T>(response: Response): Promise<T> {
 
 
 export const getInvitedLeads = async (): Promise<InvitedLeadDto[]> => {
-    const response = await fetch(`${API_BASE_URL}/invited`);
-    return handleResponse<InvitedLeadDto[]>(response);
+    const response = await fetch(`${API_BASE_URL}/pending`); 
+    
+    if (!response.ok) {
+        throw new Error('Falha na busca de leads');
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+
+        
+
+        console.error("A API retornou um objeto em vez de um array:", data);
+        return []; 
+
+    }
+
+    return data; 
 };
 
 
 export const getAcceptedLeads = async (): Promise<AcceptedLeadDto[]> => {
     const response = await fetch(`${API_BASE_URL}/accepted`);
-    return handleResponse<AcceptedLeadDto[]>(response);
-};
+    
+    const data = await handleResponse<any>(response);
 
+    if (!Array.isArray(data)) {
+        console.error("A API de leads aceitos retornou um objeto em vez de um array:", data);
+        return []; 
+    }
+
+    return data;
+};
 
 export const acceptLead = async (command: AcceptLeadCommand): Promise<void> => {
     const response = await fetch(`${API_BASE_URL}/accept`, {
