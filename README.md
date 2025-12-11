@@ -64,5 +64,5 @@ All variables are already defined inside the docker-compose.yml, but they are do
 
 ```bash
 ASPNETCORE_ENVIRONMENT: "Development"
-DB_CONNECTION: "Server=sqlserver_db;Database=LeadsDB;User=sa;Password=Your_password123;TrustServerCertificate=True;"
+DB_CONNECTION: "Server=sqlserver;Database=Leads;User Id=SA;Password=Forte123!;Encrypt=False;TrustServerCertificate=True;Timeout=60"
 ```
