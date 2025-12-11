@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 using TesteTecnico.Domain.Interfaces;
 using TesteTecnico.Infrastructure.Data;
+using TesteTecnico.Infrastructure.Services;
 
 namespace TesteTecnico.API
 {
@@ -19,6 +20,7 @@ namespace TesteTecnico.API
 
             builder.Services.AddScoped<ILeadRepository, LeadRepository>();
 
+
             builder.Services.AddMediatR(cfg =>
             {
                 // Escaneia o Assembly da API (onde este código está)
@@ -27,6 +29,8 @@ namespace TesteTecnico.API
                 //Escaneia o Assembly da Application, onde os IRequestHandlers estão.
                 cfg.RegisterServicesFromAssembly(typeof(TesteTecnico.Application.AppAssemblyMarker).Assembly);
             });
+
+            builder.Services.AddScoped<IEmailService, FakeEmailService>();
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

@@ -9,8 +9,6 @@ namespace TesteTecnico.Application.DTOs
     public record LeadAcceptedDTO()
     {
         public long Id {  get; init; }
-
-        public string ContactFirstName {  get; init; }
         public DateTime DateCreated { get; init; }
         public string Suburb { get; init; }
         public string Category { get; init; }
