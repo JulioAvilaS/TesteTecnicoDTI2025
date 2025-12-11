@@ -10,7 +10,7 @@
 .header-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 12px;  
 }
 
 .avatar-circle {
@@ -34,6 +34,9 @@
     margin-top: 12px;
     color: #444;
     font-size: 15px;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ddd;
+
 }
 
 .icon {
@@ -53,16 +56,19 @@
 
 .contact-row {
     margin: 12px 0;
+    
 }
 
 .description {
-    margin-top: 10px;
+    margin-top: 2rem;
     font-size: 15px;
     color: #333;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ddd;
+
 }
 
 .card-actions {
-    margin-top: 18px;
     display: flex;
     gap: 10px;
 }
@@ -76,9 +82,13 @@
 }
 
 .btn-decline {
-    background: #1f1f1f;
+    background: #cacaca;
     padding: 8px 14px;
-    color: #fff;
+    color: #1f1f1f;
     border: none;
     cursor: pointer;
+}
+
+.price {
+    margin-top: 1rem;
 }

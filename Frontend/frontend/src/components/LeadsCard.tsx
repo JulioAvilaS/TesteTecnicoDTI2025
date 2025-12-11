@@ -28,8 +28,8 @@ const LeadCard: React.FC<LeadCardProps> = ({ lead, showActions, onActionSuccess 
 
         onActionSuccess(); 
     } catch (error) {
-        console.error('Erro ao aceitar lead:', error);
-        alert('Erro ao aceitar lead. Verifique o console.');
+        console.error('Error accepting lead:', error);
+        alert('Error accepting lead. Please check the console.');
     }
 };
 
@@ -39,11 +39,11 @@ const handleDecline = async () => {
     try {
         await declineLead(lead.id); 
         
-        alert(`Lead ${lead.id} recusado.`);
+        alert(`Lead ${lead.id} declined.`);
         onActionSuccess(); 
     } catch (error) {
-        console.error('Erro ao recusar lead:', error);
-        alert('Erro ao recusar lead. Verifique o console.');
+        console.error('Error when rejecting lead:', error);
+        alert('Error when rejecting lead. Check the console.');
     }
 };
 
@@ -79,7 +79,7 @@ const handleDecline = async () => {
                 <span className="divider"></span>
 
                 {isAccepted && (
-                    <strong>${(lead as AcceptedLeadDto).finalPrice?.toFixed(2)} Lead Invitation</strong>
+                    <span><strong>${(lead as AcceptedLeadDto).finalPrice?.toFixed(2)}</strong> Lead Invitation</span>
                 )}
             </div>
 
@@ -100,7 +100,7 @@ const handleDecline = async () => {
                         <button className="btn-decline" onClick={handleDecline}>Decline</button>
                     </div>
                 )}
-                {!isAccepted && <strong>${lead.price.toFixed(2)} Lead Invitation</strong>}
+                {!isAccepted && <span className='price'><strong >${lead.price.toFixed(2)}</strong> Lead Invitation</span>}
             </div>
         </div>
     );

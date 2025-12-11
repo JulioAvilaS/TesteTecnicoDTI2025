@@ -38,9 +38,9 @@ const LeadList: React.FC<LeadListProps> = ({ isInvitedList }) => {
         fetchLeads();
     }, [isInvitedList]); 
 
-    if (loading) return <p>Carregando dados...</p>;
-    if (error) return <p style={{ color: 'red' }}>Erro ao carregar leads: {error}</p>;
-    if (leads.length === 0) return <p>Nenhum lead nesta categoria.</p>;
+    if (loading) return <p>Loading data...</p>;
+    if (error) return <p style={{ color: 'red' }}>Error loading leads: {error}</p>;
+    if (leads.length === 0) return <p>No leads in this category.</p>;
 
     return (
         <div className="lead-list-grid">
