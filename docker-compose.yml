@@ -6,7 +6,7 @@ services:
     image: mcr.microsoft.com/mssql/server:2019-latest
     container_name: sqlserver_db
     environment:
-      SA_PASSWORD: "123456" 
+      SA_PASSWORD: "Forte123!" 
       ACCEPT_EULA: "Y"
     ports:
       - "1433:1433"
@@ -21,10 +21,10 @@ services:
     ports:
       - "5000:8080" 
     depends_on:
-      - sqlserver 
+      - sqlserver
     environment:
       # A string de conexão usa o nome do serviço 'sqlserver'
-      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=LeadsDb;User Id=SA;Password=123456;Encrypt=False;TrustServerCertificate=True"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver_db;Database=Leads;User Id=SA;Password=Forte123!;Encrypt=False;TrustServerCertificate=True"
       ASPNETCORE_ENVIRONMENT: Development
     
   # 3. Serviço de Frontend React (Rodando o Servidor de Desenvolvimento)

@@ -22,6 +22,23 @@ namespace TesteTecnico.Domain.Aggregates
         public decimal? FinalPrice { get; private set; }
 
         protected Lead(){}
+
+        private Lead(
+            long id,DateTime dateCreated,string suburb,string category,string description,decimal price, string contactFullName,
+            string contactPhoneNumber,string contactEmail, LeadStatus status, decimal? finalPrice)
+        {
+            Id = id;
+            DateCreated = dateCreated;
+            Suburb = suburb;
+            Category = category;
+            Description = description;
+            Price = price;
+            ContactFullName = contactFullName;
+            ContactPhoneNumber = contactPhoneNumber;
+            ContactEmail = contactEmail;
+            Status = status;
+            FinalPrice = finalPrice;
+        }
         public Lead(string contactName, string suburb, string category, string description, decimal price, string contactFullName, string contactPhoneNumber, string contactEmail) 
         {
 

@@ -25,6 +25,7 @@ namespace TesteTecnico.Application.Queries
                     Suburb = l.Suburb,
                     Category = l.Category,
                     Description = l.Description,
+                    Price = l.Price
                 })
                 .ToListAsync(cancellationToken);
 

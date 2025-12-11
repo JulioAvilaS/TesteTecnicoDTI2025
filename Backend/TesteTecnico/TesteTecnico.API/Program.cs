@@ -1,4 +1,7 @@
+using MediatR;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection;
+using TesteTecnico.Domain.Interfaces;
 using TesteTecnico.Infrastructure.Data;
 
 namespace TesteTecnico.API
@@ -9,12 +12,21 @@ namespace TesteTecnico.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
-            var connectionString = builder.Configuration.GetConnectionString("DefaultConnecttion");
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
             builder.Services.AddDbContext<LeadDbContext>(options =>
                 options.UseSqlServer(connectionString));
+
+            builder.Services.AddScoped<ILeadRepository, LeadRepository>();
+
+            builder.Services.AddMediatR(cfg =>
+            {
+                // Escaneia o Assembly da API (onde este código está)
+                cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+
+                //Escaneia o Assembly da Application, onde os IRequestHandlers estão.
+                cfg.RegisterServicesFromAssembly(typeof(TesteTecnico.Application.AppAssemblyMarker).Assembly);
+            });
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -22,6 +34,21 @@ namespace TesteTecnico.API
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+                try
+                {
+                    var context = services.GetRequiredService<LeadDbContext>();
+                    context.Database.Migrate();
+                }
+                catch (Exception ex)
+                {
+                    var logger = services.GetRequiredService<ILogger<Program>>();
+                    logger.LogError(ex, "An error occurred while migrating the database.");
+                }
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -33,7 +60,6 @@ namespace TesteTecnico.API
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 

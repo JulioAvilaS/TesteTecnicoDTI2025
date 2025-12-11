@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,5 +16,6 @@ namespace TesteTecnico.Application.DTOs
         public string Suburb { get; init; }
         public string Category { get; init; }
         public string Description { get; init; }
+        public decimal Price { get; init; }
     }
 }

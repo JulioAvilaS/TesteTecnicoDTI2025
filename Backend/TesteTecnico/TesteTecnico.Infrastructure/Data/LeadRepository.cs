@@ -9,7 +9,7 @@ using TesteTecnico.Domain.Interfaces;
 
 namespace TesteTecnico.Infrastructure.Data
 {
-    internal class LeadRepository : ILeadRepository
+    public class LeadRepository : ILeadRepository
     {
         private readonly LeadDbContext _dbContext;
 
