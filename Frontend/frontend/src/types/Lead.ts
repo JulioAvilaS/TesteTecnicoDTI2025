@@ -4,27 +4,23 @@ export enum LeadStatus {
     Declined = 'Declined',
 }
 
-export interface InvitedLeadDto {
+export interface LeadDto {
     id: number;
-    contactFirstName: string;
-    dateCreated: string; 
     suburb: string;
     category: string;
     description: string;
-    price: number; 
-}
+    price: number;
+    dateCreated: string;
 
-export interface AcceptedLeadDto {
-    id: number;
-    suburb: string;
-    dateCreated: string; 
-    category: string;
-    description: string;
     contactFullName: string;
     contactPhoneNumber: string;
     contactEmail: string;
-    finalPrice: number; 
+
+    finalPrice?: number; 
 }
+
+export type InvitedLeadDto = LeadDto;
+export type AcceptedLeadDto = LeadDto;
 
 export interface AcceptLeadCommand {
     leadId: number;
